@@ -26,6 +26,14 @@ Source: [@DODOREACH on X](https://x.com/DODOREACH/status/2119808568870502804).
 | :--- | :--- |
 | `dodo-talk` | Respond using ASD-STE100 Simplified Technical English and BLUF, with SBAR for handovers and status updates (`disable-model-invocation: true`) |
 
+### `me`
+
+Source: original, written with `encode-lessons` (ladder of enforcement) as the guiding method.
+
+| Skill | Description |
+| :--- | :--- |
+| `python-development` | Python standards with fully statically typed code — `Any` is forbidden — verified mechanically by `ty` + `ruff` + `pytest` through `uv`, with a type-first ladder for encoding bugs and invariants as structure. Bundles `scripts/check.sh` (the verification gate) and `references/` for `uv`, `pytest`, and tool config |
+
 ## Usage
 
 ```bash
