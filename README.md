@@ -6,7 +6,7 @@ A multi-subset repository of Agent Skills compatible with [`npx skills`](https:/
 
 ### `kitlangton`
 
-Mirrored from [Skills — Kit Langton](https://skills.kitlangton.com/) (`https://skills.kitlangton.com/llms.txt`).
+Source: [Skills — Kit Langton](https://skills.kitlangton.com/) (`https://skills.kitlangton.com/llms.txt`).
 
 | Skill | Description |
 | :--- | :--- |
@@ -20,6 +20,8 @@ Mirrored from [Skills — Kit Langton](https://skills.kitlangton.com/) (`https:/
 
 ### `dodo`
 
+Source: [@DODOREACH on X](https://x.com/DODOREACH/status/2119808568870502804).
+
 | Skill | Description |
 | :--- | :--- |
 | `dodo-talk` | Respond using ASD-STE100 Simplified Technical English and BLUF, with SBAR for handovers and status updates (`disable-model-invocation: true`) |
@@ -27,25 +29,14 @@ Mirrored from [Skills — Kit Langton](https://skills.kitlangton.com/) (`https:/
 ## Usage
 
 ```bash
-# Preview skills in a subset
-npx skills add qapquiz/skillbook/kitlangton --list
-npx skills add qapquiz/skillbook/dodo --list
-
 # Install an entire subset
-npx skills add qapquiz/skillbook/kitlangton --skill '*'
-npx skills add qapquiz/skillbook/dodo --skill '*'
+npx skills add qapquiz/skillbook/<subset> --skill '*'
 
-# Install specific skills from a subset
-npx skills add qapquiz/skillbook/kitlangton --skill simplify api-design
-npx skills add qapquiz/skillbook/dodo --skill dodo-talk
+# Install specific skill(s)
+npx skills add qapquiz/skillbook/<subset> --skill <skill>
 
-# Install globally
-npx skills add qapquiz/skillbook/kitlangton --skill '*' -g
+# Preview skills in a subset
+npx skills add qapquiz/skillbook/<subset> --list
 ```
 
-Or test locally from this repo:
-
-```bash
-npx skills add ./kitlangton --list
-npx skills add ./kitlangton --skill simplify
-```
+Add `-g` to install globally. Use `./<subset>` instead of `qapquiz/skillbook/<subset>` to test locally.
