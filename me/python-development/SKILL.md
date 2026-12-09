@@ -45,9 +45,12 @@ Pick the smallest type that describes the value. Wider types hide bugs.
 | `int` for an ID            | `NewType("UserId", int)`                                    |
 | `list` (bare)              | `list[Item]`                                                |
 | `dict[str, Any]`           | a `dataclass`, `TypedDict`, `NamedTuple`, or Pydantic model |
+| raw recursive JSON         | `type JsonValue = None \| bool \| int \| float \| str \| list[JsonValue] \| dict[str, JsonValue]` |
 | `tuple` (bare)             | `tuple[int, str]` (fixed) or `tuple[float, ...]` (variable) |
 | `Optional[X]`              | `X \| None` (PEP 604)                                       |
 | `object`-or-`Any` callback | `Callable[[Request], Response]`                             |
+| `Callable[..., Any]` wrap  | `ParamSpec` (`def wrap[**P, R](fn: Callable[P, R]) -> Callable[P, R]`) |
+| `**kwargs: Any`            | `**kwargs: Unpack[OptsTypedDict]` (PEP 692)                 |
 | duck-typed parameter       | a `Protocol` describing exactly what you call               |
 
 Structuring rules:
@@ -72,7 +75,7 @@ class NewUser(TypedDict):
     name: str
     email: str
 
-def parse_new_user(raw: dict[str, object]) -> NewUser:
+def parse_new_user(raw: Mapping[str, object]) -> NewUser:
     # check keys/types here, raise on bad input
     ...
 
@@ -86,7 +89,7 @@ When a value's type truly can't be named, `object` is the escape hatch: it
 forbids operations until you narrow.
 
 1. Type it `object`.
-2. Narrow immediately (`isinstance`, `TypeGuard`, `cast` with a comment).
+2. Narrow immediately (`isinstance`, `TypeIs` — preferred over `TypeGuard` because it narrows the `else` branch too — or `cast` with a comment).
 3. Do not let `object` leak past the function where it is narrowed.
 
 ```python
@@ -130,14 +133,15 @@ Every change is verified by machine before it counts as done. Run from the
 project root so all three pick up `pyproject.toml` config:
 
 ```bash
-uv run ty check         # type check — zero errors, zero warnings
 uv run ruff check --fix # lint (auto-fix, then resolve what's left)
 uv run ruff format      # format
+uv run ty check         # type check post-fix code — zero errors, zero warnings
 uv run pytest           # all green; new behavior has a test
 ```
 
 Run everything through `uv run` so the project's locked environment is used,
-never whatever happens to be on `PATH`. `check.sh` already does this.
+never whatever happens to be on `PATH`. `check.sh` already does this (pass
+`--check` in CI for a non-mutating run).
 
 If the repo has no gate script yet, copy `scripts/check.sh` from this skill's
 directory into the repo (e.g. wired as `make check`) so verification is one
@@ -145,11 +149,14 @@ command nobody has to remember.
 
 **Existing projects:** if the codebase isn't fully typed yet, hold new work to
 the standard without fixing history first — record a ty baseline once and
-never grow it (see `references/config.md`).
+never grow it (see `references/config.md`). If an existing repo is already
+standardized on another toolchain (e.g. `mypy`/`pyright` or `poetry`), follow
+the repo's toolchain unless asked to migrate.
 
-- `ty` is the only type checker. Do not add or run mypy/pyright. Suppression
-  comments use ty rule names (`# ty: ignore[unsupported-operator]`).
-- `ruff` is the only linter/formatter. Do not add flake8, black, isort,
+- `ty` is the default type checker. Do not add mypy/pyright to new or
+  ty-based repos. Suppression comments use ty rule names
+  (`# ty: ignore[unsupported-operator]`).
+- `ruff` is the default linter/formatter. Do not add flake8, black, isort,
   pylint, or autoflake — ruff replaces all of them.
 - `pytest` is the test runner. Plain test functions, no unittest boilerplate.
 - A task is not finished while any check fails. Never silence a diagnostic
@@ -163,9 +170,11 @@ or tightening a repo.
 
 ## 7. Always use uv
 
-uv is the only environment and dependency manager. Do not use pip, venv,
-virtualenv, poetry, pipenv, or conda. It reads `pyproject.toml`, resolves
-once into `uv.lock`, and owns `.venv` — nothing is ever installed by hand.
+uv is the default environment and dependency manager. Do not introduce pip,
+venv, virtualenv, poetry, pipenv, or conda (in an existing repo already
+standardized on another tool, follow the repo unless asked to migrate). uv
+reads `pyproject.toml`, resolves once into `uv.lock`, and owns `.venv` —
+nothing is ever installed by hand.
 
 ```bash
 uv add httpx                 # runtime dependency
@@ -194,7 +203,8 @@ future reader what was expected and what happened. Write every test so that
 a red run is diagnosable without reading the test body.
 
 - **Layout** mirrors the package: `src/pkg/config.py` →
-  `tests/config/test_config.py`. Shared fixtures in `tests/conftest.py` only.
+  `tests/test_config.py`, `src/pkg/net/client.py` →
+  `tests/net/test_client.py`. Shared fixtures in `tests/conftest.py` only.
 - **Plain functions and `assert`** — no `unittest` classes, no
   `self.assertEqual`, no `pytest.fail()` in place of an assert.
 - **Fully typed like production code** (§1): every test, fixture, and helper
@@ -233,6 +243,8 @@ over-engineering.
      (`Config.from_raw`); the raw constructor is private.
    - Invalid combination of fields → union of dataclasses over optional
      flags (`Connected | Disconnected`, not `host: str | None`).
+   - Expected, recoverable failure → `Ok[T] | Err[E]` or a domain union
+     (`Found | NotFound`) rather than an invisible exception.
    - Missed case → exhaustive `match` ending in `assert_never()`.
    - Raw external data → validated once at the boundary (§2), so unchecked
      values cannot exist downstream.
@@ -260,7 +272,8 @@ remember it again.
 
 ## 10. Self-check before done
 
-- [ ] No `Any` in the diff (`grep -rn '\bAny\b' --include='*.py'` over changed files).
+- [ ] No `Any` in the diff (ruff `ANN401` catches annotations; inspect the
+      diff for `typing.Any` imports or variable annotations).
 - [ ] No bare `# ty: ignore`; every ignore names its rule and reason.
 - [ ] No `dict[str, Any]` / bare `dict` / bare `list` crossing a function boundary.
 - [ ] `ty check` passes with zero diagnostics on changed files.

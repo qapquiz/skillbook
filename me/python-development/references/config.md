@@ -53,18 +53,19 @@ select = [
   "UP",       # pyupgrade — keeps typing modern (`X | None`, builtin generics)
   "ANN",      # require annotations — lint-level backstop for "annotate everything"
   "B", "SIM", # bugbear + simplification
-  "TC",       # move type-only imports under `if TYPE_CHECKING:`
   "PT",       # pytest style — enforces the test conventions mechanically
   "RUF",
 ]
 
 [tool.ruff.lint.flake8-pytest-style]
-raises-require-match-for = ["pytest.raises"]   # every raises needs match= or check=
+raises-require-match-for = ["*"]   # every pytest.raises needs match= or check=
 ```
 
 Not selected, deliberately: `D` (docstring style — taste, not correctness),
 `COM` (formatter handles trailing commas), `TRY` (opinionated about exception
-design; conflicts with the validating-factory pattern).
+design; conflicts with the validating-factory pattern), `TC` (moves imports
+under `if TYPE_CHECKING:`, which breaks runtime-evaluated annotations such as
+Pydantic models unless configured per project).
 
 ## pytest
 
@@ -96,7 +97,10 @@ line-length = 100
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "ANN", "B", "SIM", "TC", "PT", "RUF"]
+select = ["E", "F", "I", "UP", "ANN", "B", "SIM", "PT", "RUF"]
+
+[tool.ruff.lint.flake8-pytest-style]
+raises-require-match-for = ["*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

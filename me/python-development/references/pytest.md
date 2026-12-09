@@ -9,7 +9,7 @@ Mirror the package under a top-level `tests/` directory, one test module per
 source module:
 
 ```
-src/pkg/config.py        → tests/config/test_config.py
+src/pkg/config.py        → tests/test_config.py
 src/pkg/net/client.py    → tests/net/test_client.py
 tests/conftest.py        → shared fixtures only; nothing test-specific
 ```
@@ -136,8 +136,9 @@ def test_parses_port(raw: str, expected: int) -> None:
 ```
 
 - Tuple names, list of tuples (`PT006`/`PT007` defaults).
-- Expected exception cases go in the same table with `pytest.raises`:
-  add an `expected_error: type[Exception] | None` column.
+- Keep happy-path and exception cases in separate parametrize tables (a
+  dedicated `test_rejects_*` with `(raw, match)` pairs) instead of branching
+  on a nullable `expected_error` column inside one test.
 
 ## Regression tests
 
