@@ -33,6 +33,7 @@ Source: original, written with `encode-lessons` (ladder of enforcement) as the g
 | Skill | Description |
 | :--- | :--- |
 | `python-development` | Python standards with fully statically typed code — `Any` is forbidden — verified mechanically by `ty` + `ruff` + `pytest` through `uv`, with a type-first ladder for encoding bugs and invariants as structure. Bundles `scripts/check.sh` (the verification gate) and `references/` for `uv`, `pytest`, and tool config |
+| `pyspark-testing` | Spark test suite structure and speed: tier pyramid, tuned conftest fixture (Delta, xdist, deterministic), Delta discipline, warm-JVM Spark Connect option, slow-test playbook. `disable-model-invocation: true` |
 
 ## Usage
 
