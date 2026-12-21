@@ -39,10 +39,10 @@ Source: original, written with `encode-lessons` (ladder of enforcement) as the g
 
 Source: [pstack — poteto (Lauren Tan)](https://github.com/cursor/plugins/tree/main/pstack), MIT. Ported to work with any coding agent: tool-specific spawn syntax, model slugs, and session paths are replaced by the capability they stood for.
 
-|| Skill | Description |
-|| :--- | :--- |
-|| `no-comments` | Strip comments from a diff before review with a separate comment-hating reviewer (Comment Sicko, `agents/comment-sicko.md`), audit its report, fix accepted flags at the root, and encode `do not remove` constraints as types, tests, runtime checks, or CI lints. Falls back to self-review, marked `self-reviewed`, when no subagent can be spawned. `disable-model-invocation: true` |
-|| `no-prose` | Audit agent-facing markdown and rules (AGENTS.md, CLAUDE.md, .cursor/rules, skills, architecture docs), replace enforceable claims with code, types, lints, or tests, delete dead prose, and prune survivors by a 3-arm blinded ablation. Bundles `references/blinded-ablation.md`. `disable-model-invocation: true` |
+| Skill | Description |
+| :--- | :--- |
+| `no-comments` | Strip comments from a diff before review with a separate comment-hating reviewer (Comment Sicko, `agents/comment-sicko.md`), audit its report, fix accepted flags at the root, and encode `do not remove` constraints as types, tests, runtime checks, or CI lints. Falls back to self-review, marked `self-reviewed`, when no subagent can be spawned. `disable-model-invocation: true` |
+| `no-prose` | Audit agent-facing markdown and rules (AGENTS.md, CLAUDE.md, .cursor/rules, skills, architecture docs), replace enforceable claims with code, types, lints, or tests, delete dead prose, and prune survivors by a 3-arm blinded ablation. Bundles `references/blinded-ablation.md`. `disable-model-invocation: true` |
 
 ## Usage
 
