@@ -5,7 +5,8 @@ description: >-
   that did not write them. Use when asked to remove comments, commented-out
   code, workaround sermons, lint or TypeScript suppressions, or
   "do not remove" notes, and to encode the constraints those notes claim
-  as types, tests, runtime checks, or CI lints.
+  as types, tests, runtime checks, or CI lints. Use for /no-comments.
+  Runs only when the user invokes it by name.
 disable-model-invocation: true
 ---
 

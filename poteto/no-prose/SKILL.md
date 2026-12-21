@@ -6,7 +6,8 @@ description: >-
   enforceable claims with code, types, lints, or tests, delete dead prose,
   and prune what survives by a blinded ablation. Use when asked to cut
   agent-facing bloat, shrink AGENTS.md or CLAUDE.md, or check whether a
-  skill or rule file still earns its tokens.
+  skill or rule file still earns its tokens. Use for /no-prose.
+  Runs only when the user invokes it by name.
 disable-model-invocation: true
 ---
 
