@@ -58,3 +58,7 @@ npx skills add qapquiz/skillbook/<subset> --list
 ```
 
 Add `-g` to install globally. Use `./<subset>` instead of `qapquiz/skillbook/<subset>` to test locally.
+
+## License
+
+Original content (the `me` subset and the repository itself) is MIT, Copyright (c) 2026 qapquiz; see [LICENSE](LICENSE). Ported subsets keep their source's terms: `poteto` is MIT, Copyright (c) 2026 Lauren Tan, with the upstream notice preserved in [poteto/LICENSE](poteto/LICENSE). For `dodo` and `kitlangton`, see the source linked under each subset.
