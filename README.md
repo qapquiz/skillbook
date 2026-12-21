@@ -35,6 +35,15 @@ Source: original, written with `encode-lessons` (ladder of enforcement) as the g
 | `python-development` | Python standards with fully statically typed code — `Any` is forbidden — verified mechanically by `ty` + `ruff` + `pytest` through `uv`, with a type-first ladder for encoding bugs and invariants as structure. Bundles `scripts/check.sh` (the verification gate) and `references/` for `uv`, `pytest`, and tool config |
 | `pyspark-testing` | Spark test suite structure and speed: tier pyramid, tuned conftest fixture (Delta, xdist, deterministic), Delta discipline, warm-JVM Spark Connect option, slow-test playbook. `disable-model-invocation: true` |
 
+### `poteto`
+
+Source: [pstack — poteto (Lauren Tan)](https://github.com/cursor/plugins/tree/main/pstack), MIT. Ported to work with any coding agent: tool-specific spawn syntax, model slugs, and session paths are replaced by the capability they stood for.
+
+|| Skill | Description |
+|| :--- | :--- |
+|| `no-comments` | Strip comments from a diff before review with a separate comment-hating reviewer (Comment Sicko, `agents/comment-sicko.md`), audit its report, fix accepted flags at the root, and encode `do not remove` constraints as types, tests, runtime checks, or CI lints. Falls back to self-review, marked `self-reviewed`, when no subagent can be spawned. `disable-model-invocation: true` |
+|| `no-prose` | Audit agent-facing markdown and rules (AGENTS.md, CLAUDE.md, .cursor/rules, skills, architecture docs), replace enforceable claims with code, types, lints, or tests, delete dead prose, and prune survivors by a 3-arm blinded ablation. Bundles `references/blinded-ablation.md`. `disable-model-invocation: true` |
+
 ## Usage
 
 ```bash
@@ -49,3 +58,7 @@ npx skills add qapquiz/skillbook/<subset> --list
 ```
 
 Add `-g` to install globally. Use `./<subset>` instead of `qapquiz/skillbook/<subset>` to test locally.
+
+## License
+
+Original content (the `me` subset and the repository itself) is MIT, Copyright (c) 2026 qapquiz; see [LICENSE](LICENSE). Ported subsets keep their source's terms: `poteto` is MIT, Copyright (c) 2026 Lauren Tan, with the upstream notice preserved in [poteto/LICENSE](poteto/LICENSE). For `dodo` and `kitlangton`, see the source linked under each subset.
