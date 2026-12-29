@@ -32,6 +32,7 @@ Source: original, written with `encode-lessons` (ladder of enforcement) as the g
 
 | Skill | Description |
 | :--- | :--- |
+| `blood-app` | Production Blood application architecture and standards: single-namespace workspace + `.Leaf` test batches, swappable service/layer effect boundaries, cross-platform FFI & `@derive(abi.C)` drift checks, `@budget(max_heap_allocs: 0)` UI hot paths, headless inspection & shrinkable deterministic simulations, sandboxed Wasm plugins, `std.hot` reload, and mechanical repo guardrails |
 | `python-development` | Python standards with fully statically typed code — `Any` is forbidden — verified mechanically by `ty` + `ruff` + `pytest` through `uv`, with a type-first ladder for encoding bugs and invariants as structure. Bundles `scripts/check.sh` (the verification gate) and `references/` for `uv`, `pytest`, and tool config |
 | `pyspark-testing` | Spark test suite structure and speed: tier pyramid, tuned conftest fixture (Delta, xdist, deterministic), Delta discipline, warm-JVM Spark Connect option, slow-test playbook. `disable-model-invocation: true` |
 
